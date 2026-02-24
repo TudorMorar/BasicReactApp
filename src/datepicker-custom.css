@@ -1,0 +1,251 @@
+/* === Layout general === */
+.section {
+  padding: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.label {
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.button {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background-color: #00b894;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.whatsapp {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #25D366;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* === Input calendar + iconiță === */
+.date-wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.react-datepicker-styled {
+  width: 100%;
+  padding-right: 2.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.calendar-icon {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+/* === Popper (calendar dropdown) === */
+.react-datepicker-popper {
+  z-index: 9999 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: max-content;
+  max-width: 100vw;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Calendar container === */
+.react-datepicker {
+  font-family: Arial, sans-serif;
+  border: 1px solid #00b894;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #8db3d1;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* === Header (luna și anul) === */
+.react-datepicker__header {
+  background-color: #00b894;
+  color: white;
+  padding: 1rem;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  text-transform: uppercase;
+}
+
+/* === Zilele săptămânii === */
+.react-datepicker__day-names {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.react-datepicker__day-name {
+  width: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.react-datepicker__day-name::first-letter {
+  text-transform: uppercase;
+}
+
+/* === Zilele din lună === */
+.react-datepicker__day {
+  padding: 0.6rem;
+  margin: 0.2rem;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.react-datepicker__day--selected {
+  background-color: #00b894;
+  color: white;
+}
+
+.react-datepicker__day:hover {
+  background-color: #55efc4;
+  color: black;
+}
+
+.react-datepicker__day--disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+/* === Navigare lună (săgeți) === */
+.react-datepicker__navigation {
+  top: 1rem;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: white;
+}
+
+/* === Responsive pentru ecrane mici === */
+@media (max-width: 600px) {
+  .react-datepicker {
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .react-datepicker__header {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .react-datepicker__day-name,
+  .react-datepicker__day {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+  }
+
+  .calendar-icon {
+    right: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .react-datepicker-styled {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .date-wrapper {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* === Stil pentru portalul mobil === */
+.react-datepicker_portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #8db3d1;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* === Calendar în portal === */
+.react-datepicker_portal .react-datepicker {
+  max-width: 100%;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* === Header în portal === */
+.react-datepicker_portal .react-datepicker__header {
+  border-radius: 0;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+/* === Zilele în portal === */
+.react-datepicker_portal .react-datepicker__day,
+.react-datepicker_portal .react-datepicker__day-name {
+  font-size: 0.9rem;
+  padding: 0.6rem;
+}
+
+/* === Ascunde iconița calendarului în portal === */
+@media (max-width: 600px) {
+  .calendar-icon {
+    display: none;
+  }
+}
